@@ -1,0 +1,8 @@
+# Repositorio de despliegue: solo la versión de producción.
+# Las claves viven únicamente en el hosting y nunca se suben.
+config.php
+publico/config.php
+correo.json
+*.zip
+*.log
+.DS_Store

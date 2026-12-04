@@ -1,2 +1,2 @@
 Sistema BPM Banapov · versión de producción
-Commit base: 04292ed del 2026-12-03 22:05
+Commit base: d2e20a3 del 2026-12-03 22:20
