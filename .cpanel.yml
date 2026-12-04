@@ -1,0 +1,9 @@
+---
+# Despliegue en cPanel (Git™ Version Control > Deploy HEAD Commit).
+# Copia la carpeta publico/ al subdominio del sistema. No toca config.php del hosting.
+# El destino se lee de ~/.banapov_destino (una línea con la raíz del documento del subdominio,
+# por ejemplo /home/CUENTA/bpm.tudominio.com). Así la ruta no queda escrita en GitHub.
+deployment:
+  tasks:
+    - export DEPLOYPATH="$(head -n1 "$HOME/.banapov_destino" | tr -d '[:space:]')"
+    - test -n "$DEPLOYPATH" && test -d "$DEPLOYPATH" && /bin/cp -f publico/index.php publico/api.php publico/comun.php publico/correos.php publico/config.ejemplo.php publico/.htaccess publico/app.html publico/VERSION.txt "$DEPLOYPATH/"

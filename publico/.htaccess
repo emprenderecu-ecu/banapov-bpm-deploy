@@ -1,0 +1,21 @@
+# Sistema BPM Banapov en hosting cPanel (Apache)
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+# Siempre por HTTPS (la cámara del navegador y los PIN lo necesitan)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# /api/sync, /api/pin/entrar, ... -> api.php
+RewriteRule ^api/(.*)$ api.php?r=$1 [QSA,L]
+
+# Archivos internos: no se sirven por la web
+<FilesMatch "^(config\.php|config\.ejemplo\.php|comun\.php|correos\.php|app\.html|LEEME.*|VERSION.*)$">
+  Require all denied
+</FilesMatch>
+# Archivos ocultos (.git, .cpanel.yml, ...) tampoco
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,3 @@
+Sistema BPM Banapov · versión de producción
+Armada: 2026-12-03 22:05
+Commit base: 8bb73bb
